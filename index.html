@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍎 How Many vs How Much: Учимся считать еду!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page-container {
+            max-width: 1100px;
+            width: 100%;
+            background-color: white;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 10px solid #ff9a76;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-container::before {
+            content: '🍎🍌🍇🥑🍞🧀🥚🍗';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 30px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 4px dashed #ff9a8b;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.8em;
+            margin: 15px 0;
+            text-shadow: 3px 3px 0 #ffeaa7;
+        }
+        .subtitle {
+            color: #5d4037;
+            font-size: 1.3em;
+            font-weight: bold;
+            background-color: #fff9c4;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 3px solid #ffcc80;
+        }
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .rules-section {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            border-radius: 25px;
+            padding: 25px;
+            border: 6px solid #64b5f6;
+            box-shadow: 8px 8px 20px rgba(33, 150, 243, 0.3);
+        }
+        .exercise-section {
+            flex: 2;
+            min-width: 300px;
+            background: linear-gradient(145deg, #f3e5f5, #e1bee7);
+            border-radius: 25px;
+            padding: 25px;
+            border: 6px solid #ba68c8;
+            box-shadow: 8px 8px 20px rgba(186, 104, 200, 0.3);
+        }
+        .section-title {
+            color: #5d4037;
+            font-size: 2em;
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            display: flex;
+            align-items: center;
+        }
+        .rules-section .section-title {
+            color: #1565c0;
+            border-bottom-color: #64b5f6;
+        }
+        .exercise-section .section-title {
+            color: #7b1fa2;
+            border-bottom-color: #ba68c8;
+        }
+        .section-title::before {
+            margin-right: 15px;
+            font-size: 1.5em;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .rule-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .rule-card.how-many {
+            border-left-color: #4CAF50;
+        }
+        .rule-card.how-much {
+            border-left-color: #FF9800;
+        }
+        .rule-card.there-is {
+            border-left-color: #2196F3;
+        }
+        .rule-card.there-are {
+            border-left-color: #9C27B0;
+        }
+        .rule-card.lot-of {
+            border-left-color: #FF5722;
+        }
+        .rule-header {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .rule-examples {
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ddd;
+        }
+        .emoji-visual {
+            font-size: 2em;
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+        .exercise-item {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 4px solid #a5d6a7;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .exercise-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ddd;
+        }
+        .question-number {
+            background: linear-gradient(45deg, #FF5722, #FF9800);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        .question-text {
+            font-size: 1.4em;
+            color: #5d4037;
+            font-weight: bold;
+            flex-grow: 1;
+        }
+        .question-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .question-line .gap {
+            border-bottom: 2px dashed #ff9800;
+            min-width: 100px;
+            margin: 0 10px;
+            height: 30px;
+            display: inline-block;
+        }
+        .food-display {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #FFF3E0, #FFECB3);
+            border-radius: 15px;
+            border: 3px solid #FFB74D;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .option-btn {
+            padding: 15px;
+            border: 3px solid;
+            border-radius: 12px;
+            background-color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 5px;
+        }
+        .option-btn:hover {
+            transform: scale(1.05);
+        }
+        .how-option {
+            border-color: #4CAF50;
+            color: #2E7D32;
+        }
+        .how-option:hover {
+            background-color: #E8F5E9;
+        }
+        .verb-option {
+            border-color: #2196F3;
+            color: #1565C0;
+        }
+        .verb-option:hover {
+            background-color: #E3F2FD;
+        }
+        .quantity-option {
+            border-color: #9C27B0;
+            color: #7B1FA2;
+        }
+        .quantity-option:hover {
+            background-color: #F3E5F5;
+        }
+        .selected {
+            box-shadow: 0 0 0 3px currentColor;
+        }
+        .correct-answer {
+            background-color: #C8E6C9 !important;
+            border-color: #4CAF50 !important;
+            color: #1B5E20 !important;
+        }
+        .incorrect-answer {
+            background-color: #FFCDD2 !important;
+            border-color: #F44336 !important;
+            color: #B71C1C !important;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: bold;
+            align-items: center;
+            gap: 15px;
+        }
+        .correct-feedback {
+            background-color: #E8F5E9;
+            color: #1B5E20;
+            border: 2px solid #81C784;
+        }
+        .incorrect-feedback {
+            background-color: #FFEBEE;
+            color: #B71C1C;
+            border: 2px solid #EF9A9A;
+        }
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .check-btn, .reset-btn {
+            padding: 18px 35px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s;
+            min-width: 220px;
+        }
+        .check-btn {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        .check-btn:hover:not(:disabled) {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(76, 175, 80, 0.6);
+        }
+        .reset-btn {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+        }
+        .reset-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(255, 152, 0, 0.6);
+        }
+        .check-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .final-score {
+            font-size: 2em;
+            text-align: center;
+            padding: 30px;
+            margin: 30px auto;
+            border-radius: 25px;
+            display: none;
+            max-width: 700px;
+            background: white;
+            border: 6px solid;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+        .good-score {
+            border-color: #4CAF50;
+            background: linear-gradient(145deg, #E8F5E9, #C8E6C9);
+            color: #1B5E20;
+        }
+        .ok-score {
+            border-color: #FF9800;
+            background: linear-gradient(145deg, #FFF3E0, #FFE0B2);
+            color: #E65100;
+        }
+        .bad-score {
+            border-color: #F44336;
+            background: linear-gradient(145deg, #FFEBEE, #FFCDD2);
+            color: #B71C1C;
+        }
+        .explanation {
+            background-color: #FFFDE7;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            border-left: 5px solid #FFD54F;
+            display: none;
+        }
+        .check-single-btn {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .check-single-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #5d4037;
+            font-weight: bold;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #FFECB3, #FFCC80);
+            border-radius: 20px;
+            border: 4px solid #FFB74D;
+            font-size: 1.1em;
+        }
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            .question-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .question-number {
+                margin-bottom: 15px;
+                margin-right: 0;
+            }
+            .food-display {
+                font-size: 2.5em;
+                min-height: 100px;
+            }
+            .question-line {
+                flex-direction: column;
+            }
+            .question-line .gap {
+                margin: 10px 0;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <header>
+            <h1>🍎 How Many vs How Much</h1>
+            <div class="subtitle">Учимся спрашивать и отвечать о количестве еды!</div>
+        </header>
+        
+        <div class="content-wrapper">
+            <div class="rules-section">
+                <h2 class="section-title">📚 Правила игры</h2>
+                
+                <div class="rules-grid">
+                    <div class="rule-card how-many">
+                        <div class="rule-header">🔢 HOW MANY</div>
+                        <p>Используем для исчисляемых предметов (которые можно посчитать поштучно).</p>
+                        <div class="emoji-visual">🍎🍎🍎 = 3 apples</div>
+                        <div class="rule-examples">
+                            <strong>Примеры:</strong><br>
+                            • How many apples?<br>
+                            • How many eggs?<br>
+                            • How many tomatoes?
+                        </div>
+                    </div>
+                    
+                    <div class="rule-card how-much">
+                        <div class="rule-header">📏 HOW MUCH</div>
+                        <p>Используем для неисчисляемых веществ (жидкости, сыпучие продукты).</p>
+                        <div class="emoji-visual">🥛 = some milk</div>
+                        <div class="rule-examples">
+                            <strong>Примеры:</strong><br>
+                            • How much milk?<br>
+                            • How much sugar?<br>
+                            • How much bread?
+                        </div>
+                    </div>
+                    
+                    <div class="rule-card there-is">
+                        <div class="rule-header">👆 THERE IS</div>
+                        <p>Используем для единственного числа и неисчисляемых существительных.</p>
+                        <div class="emoji-visual">🍎 = There is an apple</div>
+                        <div class="rule-examples">
+                            <strong>Примеры:</strong><br>
+                            • There is a cake<br>
+                            • There is some cheese<br>
+                            • There is a little water
+                        </div>
+                    </div>
+                    
+                    <div class="rule-card there-are">
+                        <div class="rule-header">✌️ THERE ARE</div>
+                        <p>Используем для множественного числа исчисляемых существительных.</p>
+                        <div class="emoji-visual">🍎🍎 = There are apples</div>
+                        <div class="rule-examples">
+                            <strong>Примеры:</strong><br>
+                            • There are oranges<br>
+                            • There are many eggs<br>
+                            • There are a few cookies
+                        </div>
+                    </div>
+                    
+                    <div class="rule-card lot-of">
+                        <div class="rule-header">⭐ A LOT OF / NOT MANY / NOT MUCH</div>
+                        <p>A lot of = много (для исчисляемых и неисчисляемых)</p>
+                        <div class="emoji-visual">🍎🍎🍎🍎🍎 = a lot of apples</div>
+                        <div class="rule-examples">
+                            <strong>Примеры:</strong><br>
+                            • A lot of milk (много молока)<br>
+                            • Not many apples (не много яблок)<br>
+                            • Not much sugar (не много сахара)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="emoji-visual" style="margin-top: 25px; font-size: 1.5em;">
+                    🍎😊 = a few (мало, но достаточно)<br>
+                    🍎😞 = few (мало, недостаточно)<br>
+                    🥛😊 = a little (немного, достаточно)<br>
+                    🥛😞 = little (мало, недостаточно)
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h2 class="section-title">🍳 Тренируемся!</h2>
+                <p style="color: #5d4037; font-size: 1.1em; text-align: center;">Выбери правильные варианты для каждой картинки:</p>
+                
+                <div id="exercisesContainer">
+                    <!-- Упражнения будут сгенерированы JavaScript -->
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="check-btn" onclick="checkAllAnswers()" id="checkBtn">
+                        <span>✅</span> Проверить все ответы
+                    </button>
+                    <button class="reset-btn" onclick="resetAll()">
+                        <span>🔄</span> Начать заново
+                    </button>
+                </div>
+                
+                <div id="finalScore" class="final-score"></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🎯 Выбери how many для исчисляемого, how much для неисчисляемого!</p>
+            <p>🍽️ There is для единственного числа, there are для множественного!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные упражнений с правильными названиями продуктов
+        const exercises = [
+            {
+                id: 1,
+                food: "🍎🍎🍎🍎🍎🍎🍎",
+                type: "countable",
+                product: "apples",
+                quantity: "many",
+                correct: {
+                    how: "many",
+                    verb: "are",
+                    quantity: "a lot of"
+                },
+                explanation: "🍎 7 яблок — это МНОГО (many), исчисляемое, множественное число → how many, there are, a lot of"
+            },
+            {
+                id: 2,
+                food: "🥛🥛🥛🥛",
+                type: "uncountable",
+                product: "milk",
+                quantity: "much",
+                correct: {
+                    how: "much",
+                    verb: "is",
+                    quantity: "some"
+                },
+                explanation: "🥛 4 стакана молока — молоко неисчисляемое → how much, there is, some"
+            },
+            {
+                id: 3,
+                food: "🍎😊",
+                type: "countable",
+                product: "apples",
+                quantity: "few",
+                correct: {
+                    how: "many",
+                    verb: "are",
+                    quantity: "a few"
+                },
+                explanation: "🍎😊 Одно яблоко с улыбкой = мало, но достаточно → a few (положительное)"
+            },
+            {
+                id: 4,
+                food: "🥚🥚🥚🥚🥚",
+                type: "countable",
+                product: "eggs",
+                quantity: "many",
+                correct: {
+                    how: "many",
+                    verb: "are",
+                    quantity: "some"
+                },
+                explanation: "🥚 5 яиц — несколько, но не очень много → some"
+            },
+            {
+                id: 5,
+                food: "🧀",
+                type: "uncountable",
+                product: "cheese",
+                quantity: "little",
+                correct: {
+                    how: "much",
+                    verb: "is",
+                    quantity: "a little"
+                },
+                explanation: "🧀 Один кусочек сыра с улыбкой = немного, достаточно → a little"
+            },
+            {
+                id: 6,
+                food: "🍞😞",
+                type: "uncountable",
+                product: "bread",
+                quantity: "little",
+                correct: {
+                    how: "much",
+                    verb: "is",
+                    quantity: "little"
+                },
+                explanation: "🍞😞 Хлеб с грустным смайлом = мало, недостаточно → little (отрицательное)"
+            },
+            {
+                id: 7,
+                food: "🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇",
+                type: "countable",
+                product: "grapes",
+                quantity: "many",
+                correct: {
+                    how: "many",
+                    verb: "are",
+                    quantity: "a lot of"
+                },
+                explanation: "🍇 10 виноградин — очень много → a lot of"
+            },
+            {
+                id: 8,
+                food: "🥑",
+                type: "countable",
+                product: "avocados",
+                quantity: "one",
+                correct: {
+                    how: "many",
+                    verb: "is",
+                    quantity: "an"
+                },
+                explanation: "🥑 Один авокадо — единственное число → there is, an (перед гласным звуком)"
+            },
+            {
+                id: 9,
+                food: "🍅🍅",
+                type: "countable",
+                product: "tomatoes",
+                quantity: "few",
+                correct: {
+                    how: "many",
+                    verb: "are",
+                    quantity: "a few"
+                },
+                explanation: "🍅 2 помидора — немного, но достаточно → a few"
+            },
+            {
+                id: 10,
+                food: "🍯😞",
+                type: "uncountable",
+                product: "honey",
+                quantity: "little",
+                correct: {
+                    how: "much",
+                    verb: "is",
+                    quantity: "little"
+                },
+                explanation: "🍯😞 Мёд с грустным смайлом = очень мало, недостаточно → little"
+            }
+        ];
+
+        // Опции для выбора
+        const howOptions = [
+            { value: "many", label: "many", emoji: "🔢" },
+            { value: "much", label: "much", emoji: "📏" }
+        ];
+
+        const verbOptions = [
+            { value: "is", label: "is", emoji: "👆" },
+            { value: "are", label: "are", emoji: "✌️" }
+        ];
+
+        const quantityOptions = [
+            { value: "a lot of", label: "a lot of", emoji: "⭐" },
+            { value: "some", label: "some", emoji: "✨" },
+            { value: "a few", label: "a few", emoji: "😊" },
+            { value: "few", label: "few", emoji: "😞" },
+            { value: "a little", label: "a little", emoji: "😊" },
+            { value: "little", label: "little", emoji: "😞" },
+            { value: "an", label: "an", emoji: "1️⃣" },
+            { value: "a", label: "a", emoji: "1️⃣" },
+            { value: "not many", label: "not many", emoji: "🚫" },
+            { value: "not much", label: "not much", emoji: "🚫" }
+        ];
+
+        // Генерация упражнений
+        const exercisesContainer = document.getElementById('exercisesContainer');
+        
+        exercises.forEach((exercise, index) => {
+            const exerciseEl = document.createElement('div');
+            exerciseEl.className = 'exercise-item';
+            exerciseEl.id = `exercise${exercise.id}`;
+            
+            exerciseEl.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">${exercise.id}</div>
+                    <div class="question-text">Выбери правильные слова для картинки:</div>
+                </div>
+                
+                <div class="food-display">${exercise.food}</div>
+                
+                <div class="question-line">
+                    How
+                    <span class="gap" id="howGap${exercise.id}"></span>
+                    ${exercise.product}
+                    <span class="gap" id="verbGap${exercise.id}"></span>
+                    there?
+                </div>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    ${howOptions.map(option => `
+                        <button class="option-btn how-option" 
+                                data-exercise="${exercise.id}" 
+                                data-type="how" 
+                                data-value="${option.value}"
+                                onclick="selectOption(this)">
+                            ${option.emoji} ${option.label}
+                        </button>
+                    `).join('')}
+                    ${verbOptions.map(option => `
+                        <button class="option-btn verb-option" 
+                                data-exercise="${exercise.id}" 
+                                data-type="verb" 
+                                data-value="${option.value}"
+                                onclick="selectOption(this)">
+                            ${option.emoji} ${option.label}
+                        </button>
+                    `).join('')}
+                </div>
+                
+                <div class="question-line">
+                    There
+                    <span class="gap" id="verb2Gap${exercise.id}"></span>
+                    <span class="gap" id="quantityGap${exercise.id}"></span>
+                    ${exercise.product}.
+                </div>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    ${verbOptions.map(option => `
+                        <button class="option-btn verb-option" 
+                                data-exercise="${exercise.id}" 
+                                data-type="verb2" 
+                                data-value="${option.value}"
+                                onclick="selectOption(this)">
+                            ${option.emoji} ${option.label}
+                        </button>
+                    `).join('')}
+                    ${quantityOptions.map(option => `
+                        <button class="option-btn quantity-option" 
+                                data-exercise="${exercise.id}" 
+                                data-type="quantity" 
+                                data-value="${option.value}"
+                                onclick="selectOption(this)">
+                            ${option.emoji} ${option.label}
+                        </button>
+                    `).join('')}
+                </div>
+                
+                <button class="check-single-btn" onclick="checkSingleExercise(${exercise.id})">
+                    <span>✓</span> Проверить это упражнение
+                </button>
+                
+                <div class="feedback" id="feedback${exercise.id}"></div>
+                <div class="explanation" id="explanation${exercise.id}"></div>
+            `;
+            
+            exercisesContainer.appendChild(exerciseEl);
+        });
+
+        // Хранение ответов пользователя
+        const userAnswers = {};
+        exercises.forEach(exercise => {
+            userAnswers[exercise.id] = {
+                how: null,
+                verb: null,
+                verb2: null,
+                quantity: null,
+                checked: false // добавлен флаг проверки
+            };
+        });
+
+        // Выбор опции
+        function selectOption(button) {
+            const exerciseId = parseInt(button.dataset.exercise);
+            const type = button.dataset.type;
+            const value = button.dataset.value;
+            
+            // Если упражнение уже проверено, не позволяем менять ответы
+            if (userAnswers[exerciseId].checked) {
+                return;
+            }
+            
+            // Снимаем выделение с других кнопок того же типа в этом упражнении
+            const allButtons = document.querySelectorAll(`[data-exercise="${exerciseId}"][data-type="${type}"]`);
+            allButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Выделяем выбранную кнопку
+            button.classList.add('selected');
+            
+            // Сохраняем ответ
+            userAnswers[exerciseId][type] = value;
+            
+            // Обновляем отображение в пропуске
+            updateGapDisplay(exerciseId, type, value);
+            
+            // Включаем кнопку "Проверить все ответы" если есть хотя бы один заполненный ответ
+            updateCheckAllButton();
+        }
+
+        // Обновление отображения в пропусках
+        function updateGapDisplay(exerciseId, type, value) {
+            const gapId = type === 'how' ? `howGap${exerciseId}` : 
+                         type === 'verb' ? `verbGap${exerciseId}` :
+                         type === 'verb2' ? `verb2Gap${exerciseId}` :
+                         `quantityGap${exerciseId}`;
+            
+            const gapElement = document.getElementById(gapId);
+            if (gapElement) {
+                gapElement.innerHTML = `<strong style="color: #ff5722;">${value}</strong>`;
+            }
+        }
+
+        // Обновление состояния кнопки "Проверить все ответы"
+        function updateCheckAllButton() {
+            const checkBtn = document.getElementById('checkBtn');
+            let hasAnyAnswer = false;
+            
+            exercises.forEach(exercise => {
+                const answers = userAnswers[exercise.id];
+                if (answers.how || answers.verb || answers.verb2 || answers.quantity) {
+                    hasAnyAnswer = true;
+                }
+            });
+            
+            checkBtn.disabled = !hasAnyAnswer;
+        }
+
+        // Проверка одного упражнения
+        function checkSingleExercise(exerciseId) {
+            const exercise = exercises.find(e => e.id === exerciseId);
+            const userAnswer = userAnswers[exerciseId];
+            const correctAnswer = exercise.correct;
+            const feedbackEl = document.getElementById(`feedback${exerciseId}`);
+            const explanationEl = document.getElementById(`explanation${exerciseId}`);
+            
+            // Проверяем, все ли поля заполнены
+            if (!userAnswer.how || !userAnswer.verb || !userAnswer.verb2 || !userAnswer.quantity) {
+                feedbackEl.innerHTML = "❌ Заполните все поля перед проверкой!";
+                feedbackEl.className = "feedback incorrect-feedback";
+                feedbackEl.style.display = 'flex';
+                return;
+            }
+            
+            // Проверяем каждый ответ
+            const isHowCorrect = userAnswer.how === correctAnswer.how;
+            const isVerbCorrect = userAnswer.verb === correctAnswer.verb;
+            const isVerb2Correct = userAnswer.verb2 === correctAnswer.verb;
+            const isQuantityCorrect = userAnswer.quantity === correctAnswer.quantity;
+            
+            const isAllCorrect = isHowCorrect && isVerbCorrect && isVerb2Correct && isQuantityCorrect;
+            
+            if (isAllCorrect) {
+                feedbackEl.innerHTML = `✅ Отлично! Правильно: <strong>How ${correctAnswer.how} ${exercise.product} there ${correctAnswer.verb} ... There ${correctAnswer.verb} ${correctAnswer.quantity} ${exercise.product}.</strong>`;
+                feedbackEl.className = "feedback correct-feedback";
+            } else {
+                feedbackEl.innerHTML = `❌ Есть ошибки. Правильно: <strong>How ${correctAnswer.how} ${exercise.product} there ${correctAnswer.verb} ... There ${correctAnswer.verb} ${correctAnswer.quantity} ${exercise.product}.</strong>`;
+                feedbackEl.className = "feedback incorrect-feedback";
+                
+                // Подсвечиваем правильные ответы
+                highlightCorrectAnswers(exerciseId, correctAnswer);
+            }
+            
+            // Показываем объяснение
+            explanationEl.innerHTML = `<strong>Объяснение:</strong> ${exercise.explanation}`;
+            explanationEl.style.display = 'block';
+            feedbackEl.style.display = 'flex';
+            
+            // Отмечаем упражнение как проверенное
+            userAnswers[exerciseId].checked = true;
+            
+            // Отключаем все кнопки в этом упражнении
+            const allButtons = document.querySelectorAll(`[data-exercise="${exerciseId}"]`);
+            allButtons.forEach(btn => {
+                if (btn.classList.contains('option-btn')) {
+                    btn.disabled = true;
+                    btn.style.cursor = 'default';
+                }
+            });
+            
+            // Скрываем кнопку проверки этого упражнения
+            const checkSingleBtn = feedbackEl.previousElementSibling;
+            if (checkSingleBtn && checkSingleBtn.classList.contains('check-single-btn')) {
+                checkSingleBtn.style.display = 'none';
+            }
+        }
+
+        // Проверка всех ответов
+        function checkAllAnswers() {
+            let correctCount = 0;
+            let checkedCount = 0;
+            
+            exercises.forEach(exercise => {
+                const userAnswer = userAnswers[exercise.id];
+                const correctAnswer = exercise.correct;
+                const feedbackEl = document.getElementById(`feedback${exercise.id}`);
+                const explanationEl = document.getElementById(`explanation${exercise.id}`);
+                
+                // Пропускаем упражнения без ответов
+                if (!userAnswer.how || !userAnswer.verb || !userAnswer.verb2 || !userAnswer.quantity) {
+                    if (feedbackEl) {
+                        feedbackEl.innerHTML = "❌ Не все поля заполнены!";
+                        feedbackEl.className = "feedback incorrect-feedback";
+                        feedbackEl.style.display = 'flex';
+                    }
+                    return;
+                }
+                
+                // Проверяем каждый ответ
+                const isHowCorrect = userAnswer.how === correctAnswer.how;
+                const isVerbCorrect = userAnswer.verb === correctAnswer.verb;
+                const isVerb2Correct = userAnswer.verb2 === correctAnswer.verb;
+                const isQuantityCorrect = userAnswer.quantity === correctAnswer.quantity;
+                
+                const isAllCorrect = isHowCorrect && isVerbCorrect && isVerb2Correct && isQuantityCorrect;
+                
+                if (isAllCorrect) {
+                    correctCount++;
+                    feedbackEl.innerHTML = `✅ Отлично! Правильно: <strong>How ${correctAnswer.how} ${exercise.product} there ${correctAnswer.verb} ... There ${correctAnswer.verb} ${correctAnswer.quantity} ${exercise.product}.</strong>`;
+                    feedbackEl.className = "feedback correct-feedback";
+                } else {
+                    feedbackEl.innerHTML = `❌ Есть ошибки. Правильно: <strong>How ${correctAnswer.how} ${exercise.product} there ${correctAnswer.verb} ... There ${correctAnswer.verb} ${correctAnswer.quantity} ${exercise.product}.</strong>`;
+                    feedbackEl.className = "feedback incorrect-feedback";
+                    
+                    // Подсвечиваем правильные ответы
+                    highlightCorrectAnswers(exercise.id, correctAnswer);
+                }
+                
+                // Показываем объяснение
+                explanationEl.innerHTML = `<strong>Объяснение:</strong> ${exercise.explanation}`;
+                explanationEl.style.display = 'block';
+                feedbackEl.style.display = 'flex';
+                
+                // Отмечаем упражнение как проверенное
+                userAnswers[exercise.id].checked = true;
+                checkedCount++;
+                
+                // Отключаем все кнопки в этом упражнении
+                const allButtons = document.querySelectorAll(`[data-exercise="${exercise.id}"]`);
+                allButtons.forEach(btn => {
+                    if (btn.classList.contains('option-btn')) {
+                        btn.disabled = true;
+                        btn.style.cursor = 'default';
+                    }
+                });
+                
+                // Скрываем кнопку проверки этого упражнения
+                const checkSingleBtn = feedbackEl.previousElementSibling;
+                if (checkSingleBtn && checkSingleBtn.classList.contains('check-single-btn')) {
+                    checkSingleBtn.style.display = 'none';
+                }
+            });
+            
+            // Показываем итоговый счет только если были проверены все упражнения
+            if (checkedCount > 0) {
+                showFinalScore(correctCount, checkedCount);
+            }
+        }
+
+        // Подсветка правильных ответов
+        function highlightCorrectAnswers(exerciseId, correctAnswer) {
+            // Подсвечиваем правильные варианты
+            const correctHowBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="how"][data-value="${correctAnswer.how}"]`);
+            const correctVerbBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="verb"][data-value="${correctAnswer.verb}"]`);
+            const correctVerb2Btn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="verb2"][data-value="${correctAnswer.verb}"]`);
+            const correctQuantityBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="quantity"][data-value="${correctAnswer.quantity}"]`);
+            
+            if (correctHowBtn) correctHowBtn.classList.add('correct-answer');
+            if (correctVerbBtn) correctVerbBtn.classList.add('correct-answer');
+            if (correctVerb2Btn) correctVerb2Btn.classList.add('correct-answer');
+            if (correctQuantityBtn) correctQuantityBtn.classList.add('correct-answer');
+            
+            // Подсвечиваем неправильные выбранные ответы
+            const userAnswer = userAnswers[exerciseId];
+            
+            if (userAnswer.how && userAnswer.how !== correctAnswer.how) {
+                const selectedHowBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="how"][data-value="${userAnswer.how}"]`);
+                if (selectedHowBtn) selectedHowBtn.classList.add('incorrect-answer');
+            }
+            
+            if (userAnswer.verb && userAnswer.verb !== correctAnswer.verb) {
+                const selectedVerbBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="verb"][data-value="${userAnswer.verb}"]`);
+                if (selectedVerbBtn) selectedVerbBtn.classList.add('incorrect-answer');
+            }
+            
+            if (userAnswer.verb2 && userAnswer.verb2 !== correctAnswer.verb) {
+                const selectedVerb2Btn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="verb2"][data-value="${userAnswer.verb2}"]`);
+                if (selectedVerb2Btn) selectedVerb2Btn.classList.add('incorrect-answer');
+            }
+            
+            if (userAnswer.quantity && userAnswer.quantity !== correctAnswer.quantity) {
+                const selectedQuantityBtn = document.querySelector(`[data-exercise="${exerciseId}"][data-type="quantity"][data-value="${userAnswer.quantity}"]`);
+                if (selectedQuantityBtn) selectedQuantityBtn.classList.add('incorrect-answer');
+            }
+        }
+
+        // Показать итоговый счет
+        function showFinalScore(correctCount, checkedCount) {
+            const total = checkedCount; // теперь считаем только проверенные упражнения
+            const percentage = Math.round((correctCount / total) * 100);
+            const finalScoreEl = document.getElementById('finalScore');
+            finalScoreEl.style.display = 'block';
+            
+            let scoreClass = 'bad-score';
+            let emoji = '🍳';
+            let message = 'Пора повторить правила!';
+            
+            if (percentage >= 90) {
+                scoreClass = 'good-score';
+                emoji = '🏆';
+                message = 'Вы - гений английского!';
+            } else if (percentage >= 80) {
+                scoreClass = 'good-score';
+                emoji = '👨‍🍳';
+                message = 'Отличный результат!';
+            } else if (percentage >= 60) {
+                scoreClass = 'ok-score';
+                emoji = '👍';
+                message = 'Хорошая работа!';
+            } else if (percentage >= 40) {
+                scoreClass = 'ok-score';
+                emoji = '😊';
+                message = 'Неплохо для начала!';
+            }
+            
+            finalScoreEl.className = `final-score ${scoreClass}`;
+            finalScoreEl.innerHTML = `
+                <div style="font-size: 2.5em;">${emoji}</div>
+                <strong style="font-size: 1.3em;">${message}</strong><br><br>
+                Правильных ответов: <strong style="font-size: 1.5em;">${correctCount} из ${total}</strong><br>
+                Процент: <strong style="font-size: 1.5em;">${percentage}%</strong>
+                ${checkedCount < exercises.length ? `<br><small>(${exercises.length - checkedCount} упражнений не проверено)</small>` : ''}
+            `;
+            
+            // Прокрутка к результатам
+            finalScoreEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Сброс всех ответов
+        function resetAll() {
+            exercises.forEach(exercise => {
+                // Сбрасываем сохраненные ответы
+                userAnswers[exercise.id] = {
+                    how: null,
+                    verb: null,
+                    verb2: null,
+                    quantity: null,
+                    checked: false
+                };
+                
+                // Сбрасываем отображение пропусков
+                const gapIds = [`howGap${exercise.id}`, `verbGap${exercise.id}`, `verb2Gap${exercise.id}`, `quantityGap${exercise.id}`];
+                gapIds.forEach(id => {
+                    const gapElement = document.getElementById(id);
+                    if (gapElement) {
+                        gapElement.innerHTML = '';
+                    }
+                });
+                
+                // Сбрасываем стили кнопок
+                const allButtons = document.querySelectorAll(`[data-exercise="${exercise.id}"]`);
+                allButtons.forEach(btn => {
+                    if (btn.classList.contains('option-btn')) {
+                        btn.classList.remove('selected', 'correct-answer', 'incorrect-answer');
+                        btn.disabled = false;
+                        btn.style.cursor = 'pointer';
+                    }
+                });
+                
+                // Показываем кнопку проверки этого упражнения
+                const checkSingleBtn = document.querySelector(`#exercise${exercise.id} .check-single-btn`);
+                if (checkSingleBtn) {
+                    checkSingleBtn.style.display = 'flex';
+                }
+                
+                // Скрываем фидбек и объяснения
+                const feedbackEl = document.getElementById(`feedback${exercise.id}`);
+                const explanationEl = document.getElementById(`explanation${exercise.id}`);
+                feedbackEl.style.display = 'none';
+                explanationEl.style.display = 'none';
+                feedbackEl.innerHTML = '';
+                explanationEl.innerHTML = '';
+            });
+            
+            // Скрываем итоговый счет
+            document.getElementById('finalScore').style.display = 'none';
+            
+            // Обновляем состояние кнопки "Проверить все ответы"
+            updateCheckAllButton();
+            
+            // Прокрутка к началу
+            exercisesContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Инициализация - обновляем состояние кнопки "Проверить все ответы"
+        updateCheckAllButton();
+    </script>
+</body>
+</html>
